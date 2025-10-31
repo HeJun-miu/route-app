@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Klang Valley A* Route Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+  <style>
+    .map-container { min-height: 520px; }
+    .flash { background: #fff3cd; color: #664d03; padding: .75rem 1rem; border-radius: 8px; }
+    form { display: grid; grid-template-columns: 1fr 1fr auto; gap: .75rem; align-items: end; }
+    @media (max-width: 800px) { form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mambo Route Finder</h1>
+      <p>Shortest driving route between two locations (UPM → KLCC supported)</p>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <small>Powered by Flask · OSMnx · NetworkX · Folium (OpenStreetMap data)</small>
+  </footer>
+</body>
+</html>

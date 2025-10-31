@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section>
+  <h2>Enter Points</h2>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <label>
+      Point A
+      <input type="text" name="point_a" placeholder='e.g., "Universiti Putra Malaysia"' value="{{ a_query or '' }}" required />
+    </label>
+    <label>
+      Point B
+      <input type="text" name="point_b" placeholder='e.g., "KLCC"' value="{{ b_query or '' }}" required />
+    </label>
+    <button type="submit">Find Route</button>
+  </form>
+</section>
+
+{% if distance_km is not none %}
+<section>
+  <h2>Result</h2>
+  <p><strong>Total distance：</strong> {{ distance_km }} km</p>
+</section>
+{% endif %}
+
+<section class="map-container">
+  {% if route_map_html %}
+    {{ route_map_html|safe }}
+  {% endif %}
+</section>
+
+<hr />
+<section>
+  <h3>Tips</h3>
+  <ul>
+    <li>Try: <em>Universiti Putra Malaysia</em> → <em>Suria KLCC</em></li>
+    <li>Use precise place names if geocoding is ambiguous</li>
+  </ul>
+</section>
+
+{% endblock %}
+.venv\Scripts\activate
